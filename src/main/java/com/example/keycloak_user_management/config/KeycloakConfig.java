@@ -7,7 +7,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
-public class keycloackConfig {
+public class KeycloakConfig {
     
     @Value("${keycloak.admin-url}")
     private String serverUrl;
@@ -21,11 +21,8 @@ public class keycloackConfig {
     @Value("${keycloak.admin-password}")
     private String adminPassword;
     
-    @Value("${keycloak.client-id}")
+    @Value("${keycloak.client-id:admin-cli}")
     private String clientId;
-    
-    @Value("${keycloak.client-secret}")
-    private String clientSecret;
     
     @Bean
     public Keycloak keycloak() {
@@ -34,12 +31,12 @@ public class keycloackConfig {
                 .realm(realm)
                 .username(adminUsername)
                 .password(adminPassword)
-                .clientId("admin-cli")
+                .clientId(clientId)
                 .build();
     }
     
     @Bean
     public String keycloakRealm() {
-        return "master"; // You can change this to your custom realm
+        return realm;
     }
 }
